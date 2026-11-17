@@ -675,6 +675,16 @@ next to the corrected SE; seeds 21–40 next to seeds 1–20.
 
 ## Amendments
 
+**17 November 2026, after the run** (14 points, seeds 21–40, 25 min). Verdicts as computed
+by the script: R1 *rises* (slope +6.18 points per unit w, bootstrap SE 0.47); R2 *higher at
+w = 1* for c (+6.78, SE 0.51) and for the direct measure (+5.94, SE 0.41); C1
+**cap-sensitive** (Δc = −1.03 points, SE 0.45, i.e. 2.3 SE; c falls from 5.91 % to 4.88 %;
+converged pairs 0 % → 100 %, lone learners 0 % → 100 %). R3 (±20 %), read from the table:
+**fails at w = 0.5** (5.40 % against the range 3.55–5.33 %); the other four lie inside
+(3.02, 4.03, 5.91, 9.80 %). So part 1 of the prediction is confirmed in direction and
+misses its size claim at one point; part 2 is wrong by its own rule. The corrected SE is
+larger than the old ± at four of five w (e.g. 0.31 against 0.25 at w = 0).
+
 ---
 
 # Pre-registration 11: which channel is it? (discount factor)
