@@ -20,6 +20,12 @@ DGJ is **not** replicated quantitatively: Δ ≈ 0.38 instead of ≈ 0.75 at σ�
 punishment is shorter (one period) and graded, it depends on the price grid, and
 high-noise sessions do not converge within the laptop budget (section 9).
 
+The figures in this file (Δ ≈ 0.38, 7–10 % → 0–3 %) come from the single price grid. Since
+pre-registration 8 (rule L1 held, 11–12 Nov 2026) the price grid per lagged value is the
+main setting, and the single-grid results count as the coarse-monitoring condition. The
+results of pre-registrations 7–10 (shared noise, price grid, core experiments, measure
+checks) are in `PREREGISTRATION.md`; they are not repeated here.
+
 Extension, preliminary and at laptop scale: with an equal action grid for both
 speculators and a control against a fixed Nash opponent, the interaction part of the
 restraint is 7–10% of the best response under symmetric information and 0–3% under
@@ -516,7 +522,7 @@ high-noise sessions (σᵤ ≥ e³) do not converge within 2×10⁸ and are capp
 
 ---
 
-## 7. Validation evidence (`pytest -q`, 38 tests)
+## 7. Validation evidence (`pytest -q`, 117 passed and 1 skipped as of 16 Nov; the table lists the first checks)
 
 | Test | What it establishes |
 |---|---|
@@ -665,8 +671,10 @@ stability check are in `reference_results/sensitivity/` (not produced by the scr
 
 ## 9. What does not reproduce, and what it means for the project
 
-**1. The level of collusion at low noise is lower.** Δ ≈ 0.38 at σᵤ = 0.1 against DGJ's
-≈ 0.75. Profits are still supra-competitive in every session, and speculators trade at
+**1. The level of collusion at low noise is lower.** Δ ≈ 0.38 at σᵤ = 0.1 (laptop sizes,
+single price grid) against DGJ's ≈ 0.75. With the price grid per lagged value, the main
+setting since pre-registration 8, the baseline at the paper's sizes gives Δ = 0.42
+(`PREREGISTRATION.md`, pre-registration 8, part P); pre-registrations 7–10 are there too. Profits are still supra-competitive in every session, and speculators trade at
 about 91% of Nash aggressiveness.
 
 **2. The price-trigger evidence is partial and grid-dependent.** With the default price
