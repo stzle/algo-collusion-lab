@@ -11,8 +11,9 @@ Q-learning agents that learn to collude without communicating, built in three st
    learning results are a *qualitative* comparison, not a replication.
 3. **Extension (this project)** — speculators observe the value with *different precision*.
    Benchmarks are derived for any precision profile; the code supports two monitoring
-   variants (A: realised past value, B: own past signal). Results so far
-   are a pilot.
+   variants (A: realised past value, B: own past signal). Results so far are
+   pre-registered (`PREREGISTRATION.md`: parts 1–10 run, 11–14 drafted); the main setting
+   is the price grid per lagged value (since part 8).
 
 Author: Renat Shyhin. The code was developed with the help of an AI coding assistant;
 model choices, validation and results are documented here and in `TECHNICAL.md`.
@@ -72,7 +73,7 @@ python scripts/00_check_setup.py
 pytest -q
 ```
 
-`pytest` should report 117 passed and 1 skipped (the skipped test waits for Renat's hand-solved Q-loss example).
+`pytest` should report 117 passed and 1 skipped (as of 16 Nov; the skipped test waits for Renat's hand-solved Q-loss example).
 
 `00_check_setup.py` warns if Python runs as x86_64 (about 2× slower), compiles the
 code once (cached afterwards, so later runs start immediately), prints your
@@ -101,10 +102,10 @@ learning path on Apple Silicon and on the x86 test machine (checked on an M4:
 | `10_shock_test.py` | Punishment test: reaction to a price shock in the pair minus that of a lone learner; rules in `PREREGISTRATION.md` (part 4) | 24 runs × 20 sessions (~45 min) |
 | `11_final_checks.py` | Market quality for all precision profiles, punishment at equal noise 0.125, finer value grid (n_v = 10); rules in `PREREGISTRATION.md` (part 5) | 50 runs × 20 sessions (~1.5 h) |
 | `12_hygiene_checks.py` | Checks of weak points: opponent fixed at its lone-learner level, α and β halved and doubled, baseline at the paper's grid sizes; rules in `PREREGISTRATION.md` (part 6) | 46 runs (~1.5 h) |
-| `13_price_grid_audit.py` | Audit: price grid per lagged value (the paper's footnote 16) at the paper's sizes and at laptop sizes; rules in `PREREGISTRATION.md` (part 8) | 26 runs (~1.5 h; part M alone ~15 min) |
+| `13_price_grid_audit.py` | Audit: price grid per lagged value (footnote 25 in the July 2025 version of the paper; the clause that a coarser grid lowers collusion is not in that version's text and counts as unverified, see `PREREGISTRATION.md` part 8) at the paper's sizes and at laptop sizes; rules in `PREREGISTRATION.md` (part 8) | 26 runs (~1.5 h; part M alone ~15 min) |
 | `14_fine_grid_core.py` | Precision sweep, noise versus inequality and shock test repeated with the price grid per lagged value; same rules (`PREREGISTRATION.md` part 9) | 96 runs (~2 h) |
 | `15_shared_noise.py` | Shared versus private noise at equal precision 0.5: Renat's prediction (`PREREGISTRATION.md` part 7) | 24 runs (~45 min) |
-| `16_measure_checks.py` | Is the measure sound? Shared-noise curve on new seeds with session-level errors, direct measure, period cap ×4 (`PREREGISTRATION.md` part 10) | 14 runs (~35 min) |
+| `16_measure_checks.py` | Is the measure sound? Shared-noise curve on new seeds with session-level errors, direct measure, period cap ×4 (`PREREGISTRATION.md` part 10) | 14 runs (~25 min, 17 Nov run) |
 | `17_discount_test.py` | Which channel? Discount 0 and 0.5 against 0.95; punishment needs a future (`PREREGISTRATION.md` part 11) | 24 runs (~30–50 min) |
 | `18_matched_correlation.py` | Equal against unequal precision at matched signal correlation; run after 16 (`PREREGISTRATION.md` part 12) | 6 runs (~7 min) |
 | `save_qloss_data.py` | Repeats six existing points and saves their Q-tables for the Q-loss analysis; checks them against the saved means | 6 runs (~8 min) |
@@ -180,8 +181,8 @@ lab/dgj.py              DGJ market: adaptive market maker, Q-learning speculator
                         evaluation, impulse responses, fixed-strategy validation
 lab/qloss.py            Q-loss: the deviator's exact decision problem, best response,
                         simulation check
-scripts/00 … 19         run scripts (see table above)
-tests/                  117 checks: published values, closed forms, Kyle limit,
+scripts/00 … 20         run scripts (see table above)
+tests/                  117 checks (as of 16 Nov): published values, closed forms, Kyle limit,
                         environment vs theory, reproducibility, decision rules
 TECHNICAL.md            equations ↔ code, derivations, scaling decisions, open problems
 ```
