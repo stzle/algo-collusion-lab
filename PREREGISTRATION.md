@@ -888,6 +888,19 @@ unequal arm the precise speculator holds back more than the noisy one (3.73 / 0.
 My prediction (lower at both levels) is confirmed. Results in
 `reference_results/matched_correlation`.
 
+**5 December 2026 — my verdict.** My prediction is confirmed: at the same correlation,
+coordination is lower with unequal precision, at both levels and at the longer cap.
+*My explanation:* the speculator with the noisier signal coordinates much less. If one sees
+the value less precisely, the two act differently.
+*Claude's explanation (hypothesis, unverified):* this experiment tests the level, not the
+reason. The correlation is matched, so the two signals differ by the same amount in both
+setups; what differs is that in the unequal setup one speculator is always right. The
+noisy one already trades cautiously when learning alone (0.94–0.96 of the competitive
+amount) and barely changes in the pair. The precise one trades almost fully alone
+(0.98–0.99) and in the pair comes down to nearly the noisy one's level (0.94–0.95).
+Coordination in the unequal pair looks like the precise speculator adjusting to the
+cautious one, not both holding back together.
+
 ---
 
 # Pre-registration 13: could a rational deviator gain? (Q-loss)
