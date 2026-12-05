@@ -387,7 +387,7 @@ breaks because signals are imprecise or because the two speculators no longer se
 *same* thing. This experiment holds precision fixed and changes only how much of the
 noise the two speculators share.
 
-## Prediction (Renat Shyhin, 11 November 2026, 16:08 CET, unchanged wording)
+## My prediction (11 November 2026, 16:08 CET, unchanged wording)
 
 > 1. At 100 % shared noise, coordination returns to roughly the exact-information level,
 >    about 10 %. Reason: the signal is common, so the situation is symmetric. Each
@@ -622,9 +622,9 @@ sample with per-session data. Pre-registration 6 made the direct measurement (op
 fixed at its lone-learner level) the preferred estimate where it exists, so it is tested
 too. At w = 0.75 no pair converged within the cap (0 of 20), so the cap might shape *c*.
 
-## Prediction (Renat Shyhin, 16 November 2026, 21:06 CET)
+## My prediction (16 November 2026, 21:06 CET)
 
-His prediction; the phrasing and format were tidied by Claude at his request.
+The phrasing and format were tidied by Claude at my request.
 
 > 1. Yes. Coordination c rises with the shared part of the noise w. The more noise the two
 >    speculators share, the more alike their signals are, so the more they coordinate. At
@@ -714,7 +714,7 @@ discount also changes learning itself (the initial Q-values scale with 1/(1 − 
 `lab/dgj.py` `setup`, as in DGJ Section 4.2; convergence changes). ρ = 0 lies outside the
 paper's range (0, 1) and is chosen on purpose, as the case where punishment is impossible.
 
-## Prediction (Renat Shyhin, date and time, own words)
+## My prediction (date and time, own words)
 
 > *(to be written by Renat before the run)*
 
@@ -768,7 +768,7 @@ correlation) would predict *c*. The existing data say that unequal precision sit
 the same correlation, which would mean inequality matters in its own right. This
 experiment compares the two at exactly matched correlation.
 
-## Prediction (Renat Shyhin, date and time, own words)
+## My prediction (date and time, own words)
 
 > *(to be written by Renat before the run)*
 
@@ -869,7 +869,7 @@ response differs from the learned policy; the old static deviation gain as a cro
 the market maker learning during the deviation (`--robustness`), against the
 10,000-period window.
 
-## Prediction (Renat Shyhin, date and time, own words)
+## My prediction (date and time, own words)
 
 > *(to be written by Renat before the analysis)*
 
