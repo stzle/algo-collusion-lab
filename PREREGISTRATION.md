@@ -694,6 +694,21 @@ from the same table, the clarified claim **fails at w = 0** (3.02 % against a fl
 3.05 %, i.e. −9.0 %); the other four lie at or above their floors (4.03 ≥ 3.34, 5.40 ≥
 4.08, 5.91 ≥ 5.79, 9.80 ≥ 8.91 %).
 
+**5 December 2026 — my verdict.** Part 1: the direction holds. Coordination rises with the
+shared part of the noise. My size claim is wrong by its own rule at w = 0 (−9 % against my
+8 %). The miss (0.30 points) is smaller than the standard error of the difference (about
+0.40, from the new SE 0.31 and the old ± 0.25), so my threshold was tighter than the noise.
+Part 2 is wrong: with four times the learning steps every pair finished learning, and
+coordination at w = 0.75 fell from 5.91 % to 4.88 %.
+*My explanation:* with four times the steps, the effect of chance in single steps evens
+out, and the number becomes more stable and closer to the true value.
+*Claude's explanation (hypothesis, unverified):* the seeds are the same in both runs, so
+the shift is systematic, not chance evening out. At 2 × 10⁸ steps the pairs were still
+learning and still experimenting; part of the measured restraint was that they had not yet
+learned to trade aggressively. At 8 × 10⁸ steps every pair finished learning.
+I still trust the rise with w, but it is measured where most pairs had not finished
+learning. Whether it holds at full convergence at every w is untested.
+
 ---
 
 # Pre-registration 11: which channel is it? (discount factor)
@@ -723,9 +738,20 @@ discount also changes learning itself (the initial Q-values scale with 1/(1 − 
 `lab/dgj.py` `setup`, as in DGJ Section 4.2; convergence changes). ρ = 0 lies outside the
 paper's range (0, 1) and is chosen on purpose, as the case where punishment is impossible.
 
-## My prediction (date and time, own words)
+## My prediction (5 December 2026, 12:02 CET)
 
-> *(to be written by Renat before the run)*
+The phrasing and format were tidied by Claude at my request.
+
+> At discount 0 the agents care only about the current round. For each of them, competing
+> is then the dominant strategy, as in a prisoner's dilemma, so they stop holding back.
+> 1. Shared noise (w = 1, σᵤ = 0.1): coordination *falls*, from about 9.7 % to below 2 %.
+>    I'm wrong if it stays at half or more of its value at discount 0.95.
+> 2. Exact information at σᵤ = 0.1 (the gate): coordination also *falls*, to below 30 % of
+>    its value at discount 0.95. I'm wrong if it stays at half or more.
+> 3. Discount 0.5: coordination is not near the middle. It is either above 65 % or below
+>    35 % of its value at discount 0.95.
+>
+> No prediction for independent noise or for exact information at σᵤ = 100.
 
 ## Design
 
@@ -777,9 +803,15 @@ correlation) would predict *c*. The existing data say that unequal precision sit
 the same correlation, which would mean inequality matters in its own right. This
 experiment compares the two at exactly matched correlation.
 
-## My prediction (date and time, own words)
+## My prediction (5 December 2026, 12:02 CET)
 
-> *(to be written by Renat before the run)*
+The phrasing and format were tidied by Claude at my request.
+
+> At the same correlation, coordination is lower when precision is unequal, at both levels.
+> The two speculators are otherwise identical. If one sees the value less precisely, even a
+> small difference in what they see makes them act differently, so coordinating is harder.
+> Size: it depends on how noisy the less precise signal is; no number.
+> I'm wrong if unequal precision is not clearly lower (more than 2 SE) at either level.
 
 ## Design
 
@@ -807,6 +839,14 @@ families (equal precision, unequal precision, shared noise), existing data, at �
 and σᵤ = 100 (the matched experiment runs only at σᵤ = 0.1).
 
 ## Amendments
+
+**5 December 2026, before any run — cap.** Pre-registration 10 found c cap-sensitive at
+w = 0.75 (C1), and the equal arm of level 2 is that point at cap 2 × 10⁸. The main
+comparison stays at cap 2 × 10⁸; level 2 is read as a comparison at a fixed learning
+budget, not at convergence. In addition, level 2 is run once at cap 8 × 10⁸: only the
+unequal arm (pair and both lone learners, seeds 21–40, 3 points), since the equal arm at
+8 × 10⁸ exists from the cap test of pre-registration 10 (same seeds). Rule A1 is applied to
+it and reported next to the main result.
 
 ---
 
