@@ -783,6 +783,35 @@ converged shares and learning length per point.
 
 ## Amendments
 
+**5 December 2026, after the run** (24 points, seeds 1–20, 12:25–13:05 CET). The eight
+ρ = 0.95 reruns reproduce the saved means exactly (max |diff| 0). Verdicts as computed by
+the script: **gate not passed** — exact information at σᵤ = 0.1 *rises* at ρ = 0 (c 12.39 →
+14.33 %, Δc +1.94, SE 0.34) instead of falling; so **J1: test not informative** (and the
+same at ρ = 0.5, where it is *unchanged*, 12.65 %). Descriptive, by label: shared noise
+w = 1 *unchanged* at ρ = 0 (9.69 → 9.72 %, Δc +0.03, SE 0.25) and *in between* at 0.5
+(8.35 %); w = 0 *unchanged* at 0 (3.07 %), *in between* at 0.5 (2.00 %); exact information
+at σᵤ = 100 *rises* at 0 (11.14 → 12.79 %), *unchanged* at 0.5 (10.45 %). No profile falls
+at either discount. Δ of the pair at σᵤ = 0.1, exact information: 0.64 (ρ = 0.95), 0.60
+(ρ = 0). My prediction, read from the table: part 1 wrong (9.72 %, not below 2 %); part 2
+wrong (the gate rose, not below 30 %); part 3 (ρ = 0.5 not in the middle, 35–65 % of the
+ρ = 0.95 value) holds for exact information (102 %), w = 1 (86 %) and σᵤ = 100 (94 %),
+fails for w = 0 (60 %). Results in `reference_results/discount_test`.
+
+**5 December 2026 — my verdict.** My prediction was wrong in both main parts. With no
+weight on the future, coordination did not fall: it stayed the same with shared noise
+(9.72 %) and rose with exact information (14.33 %). I had reasoned from the prisoner's
+dilemma, where caring only about now means competing. Part 3 (ρ = 0.5 not in the middle)
+held except at w = 0.
+*My explanation:* when neither agent thinks about the future, neither thinks about what
+the other will do. Both chase the same goal in the current round, so they act alike.
+*Claude's explanation (hypothesis, unverified):* c measures holding back, not how alike the
+actions are. With exact information at ρ = 0 a lone learner trades exactly the competitive
+amount (restraint 1.000), while in the pair each trades about 14 % less (0.857). Neither
+can value the future, so this cannot be punishment. It must come from learning next to
+another learner: while the other is still experimenting, aggressive trades earn noisy and
+often poor payoffs, and the agent learns to avoid them (the learning bias in Dou,
+Goldstein & Ji).
+
 ---
 
 # Pre-registration 12: correlation is not enough (matched experiment)
@@ -847,6 +876,30 @@ budget, not at convergence. In addition, level 2 is run once at cap 8 × 10⁸: 
 unequal arm (pair and both lone learners, seeds 21–40, 3 points), since the equal arm at
 8 × 10⁸ exists from the cap test of pre-registration 10 (same seeds). Rule A1 is applied to
 it and reported next to the main result.
+
+**5 December 2026, after the run** (9 points, seeds 21–40, 13:18–13:29 CET). Verdicts as
+computed by the script: **A1: correlation is not enough** — *lower* at both levels. Level
+w = 0.5 (correlation 0.8585, q = 0.519): c equal 5.40 %, unequal 2.13 %, d = +3.27 (SE
+0.38). Level w = 0.75 (0.9146, q = 0.378): 5.91 % against 2.62 %, d = +3.30 (SE 0.53). At
+cap 8 × 10⁸ (amendment above): 4.88 % against 2.54 %, d = +2.34 (SE 0.51), also *lower*;
+all three unequal points converged at that cap (pair 80 % at 2 × 10⁸). Descriptive: in the
+unequal arm the precise speculator holds back more than the noisy one (3.73 / 0.53,
+3.47 / 1.76, 3.58 / 1.51 %); the unequal arm barely moves with the cap (2.62 → 2.54 %).
+My prediction (lower at both levels) is confirmed. Results in
+`reference_results/matched_correlation`.
+
+**5 December 2026 — my verdict.** My prediction is confirmed: at the same correlation,
+coordination is lower with unequal precision, at both levels and at the longer cap.
+*My explanation:* the speculator with the noisier signal coordinates much less. If one sees
+the value less precisely, the two act differently.
+*Claude's explanation (hypothesis, unverified):* this experiment tests the level, not the
+reason. The correlation is matched, so the two signals differ by the same amount in both
+setups; what differs is that in the unequal setup one speculator is always right. The
+noisy one already trades cautiously when learning alone (0.94–0.96 of the competitive
+amount) and barely changes in the pair. The precise one trades almost fully alone
+(0.98–0.99) and in the pair comes down to nearly the noisy one's level (0.94–0.95).
+Coordination in the unequal pair looks like the precise speculator adjusting to the
+cautious one, not both holding back together.
 
 ---
 

@@ -6,9 +6,10 @@ precision with partly shared noise?
 The two levels are the measured correlations of the equal profile (0.5, 0.5) at w = 0.5 and
 w = 0.75. For each, q is chosen so that (0, q) with independent noise has the same measured
 correlation. Only the unequal arm is run (pair + both lone learners, sigma_u = 0.1, seeds
-21-40); the equal arm is read from results/measure_checks (same seeds).
+21-40); the equal arm is read from results/measure_checks (same seeds). Level w = 0.75 is
+also run at cap 8e8 (amendment of 5 Dec 2026), against the cap test of pre-registration 10.
 
-    python scripts/18_matched_correlation.py                # 6 points, about 8 min on an M4
+    python scripts/18_matched_correlation.py                # 9 points, about 20 min on an M4
     python scripts/18_matched_correlation.py --analyze-only
     python scripts/18_matched_correlation.py --sessions 2 --max-periods 1e6   # smoke -> matched_correlation_smoke
 
@@ -44,7 +45,8 @@ SEEDS = MC.SEEDS
 SIGMA_U = 0.1
 Q_EQUAL = 0.5
 LEVELS = [0.5, 0.75]           # shared parts w of the equal arm whose correlations are matched
-CAP = int(2e8)
+CAP, CAP_LONG = MC.CAP, MC.CAP_LONG
+LONG_LEVEL = MC.CAP_W          # the level also run at the long cap; its equal arm is 16's cap test
 _P = dgj.DGJParams()
 V_GRID = bmk.value_grid(G.LAPTOP["n_v"], _P.v_bar, _P.sigma_v)
 
@@ -74,18 +76,22 @@ def levels(v_grid=V_GRID) -> dict:
 
 def plan(lv=None) -> list[dict]:
     lv = lv or levels()
-    return [dict(sigma_u=SIGMA_U, level=x["w"], q1=0.0, q2=x["q"], corr_target=x["corr_target"],
-                 corr_achieved=x["corr_achieved"], who=who) for x in lv.values() for who in ("pair", "only0", "only1")]
+    pt = lambda x, who, cap: dict(sigma_u=SIGMA_U, level=x["w"], q1=0.0, q2=x["q"], corr_target=x["corr_target"],
+                                  corr_achieved=x["corr_achieved"], who=who, cap=cap)
+    whos = ("pair", "only0", "only1")
+    return ([pt(x, who, CAP) for x in lv.values() for who in whos]
+            + [pt(lv[f"{LONG_LEVEL:g}"], who, CAP_LONG) for who in whos])
 
 
 def key(p):
-    return (float(p["level"]), p["who"])
+    return (float(p["level"]), p["who"], int(p["cap"]))
 
 
 def params_for(p, records=None, max_periods=None):
+    scale = (max_periods / CAP) if max_periods else 1.0        # smoke: both caps scaled down alike
     return G.make_params(sigma_u=p["sigma_u"], sigma_eps=(p["q1"], p["q2"]), fixed=S.FIXED[p["who"]],
                          grid="nash", grid_width=0.3, monitor="realized", price_grid="per_value",
-                         max_periods=int(max_periods or CAP))
+                         max_periods=int(p["cap"] * scale))
 
 
 # ------------------------------------------------------------------ analysis
@@ -110,12 +116,12 @@ def overall(labels: list[str]) -> str:
 def analyze(records, equal_records) -> dict:
     idx = {key(r): r for r in records}
     eq = {MC.key(r): r for r in equal_records}
-    v = {"levels": {}, "A1": "not run"}
+    v = {"levels": {}, "A1": "not run", "long": {}}
     labels = []
-    for w in LEVELS:
-        un = [idx.get((w, who)) for who in ("pair", "only0", "only1")]
-        ep, ea = eq.get((SIGMA_U, w, "pair", MC.CAP)), eq.get((SIGMA_U, w, "only0", MC.CAP))
-        e = {}
+    for w, cap in [(w, CAP) for w in LEVELS] + [(LONG_LEVEL, CAP_LONG)]:
+        un = [idx.get((w, who, cap)) for who in ("pair", "only0", "only1")]
+        ep, ea = eq.get((SIGMA_U, w, "pair", cap)), eq.get((SIGMA_U, w, "only0", cap))
+        e = {"cap": cap}
         if None not in un:
             cu = c_unequal_sessions(*un)
             e.update(q=un[0]["q2"], corr_target=un[0]["corr_target"], corr_achieved=un[0]["corr_achieved"])
@@ -129,8 +135,12 @@ def analyze(records, equal_records) -> dict:
                 raise ValueError("equal and unequal arm run on different seeds")
             e["d"], e["d_se"] = MC.paired(ce, cu)
             e["A1"] = a1(e["d"], e["d_se"])
-            labels.append(e["A1"])
-        v["levels"][f"{w:g}"] = e
+            if cap == CAP:
+                labels.append(e["A1"])
+        if cap == CAP:
+            v["levels"][f"{w:g}"] = e
+        else:
+            v["long"] = e if len(e) > 1 else {}     # reported next to the main result, not in the overall A1
     if len(labels) == len(LEVELS):
         v["A1"] = overall(labels)
     return v
@@ -140,15 +150,17 @@ def report_md(v) -> str:
     L = ["# Matched correlation", "",
          "Rules: PREREGISTRATION.md, pre-registration 12. c = collusive part (% of best response), σᵤ = 0.1, "
          "seeds 21–40; d = c(equal) − c(unequal), paired SE by seed.", "",
-         f"- **A1 (correlation is not enough):** {v['A1']}", "",
-         "| level w | corr target | q | corr achieved | c equal | SE | c unequal | SE | spec 1 / spec 2 | d | SE | A1 |",
-         "|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|---|"]
+         f"- **A1 (correlation is not enough):** {v['A1']}",
+         f"- A1 at cap 8×10⁸, level w = {LONG_LEVEL:g} (amendment of 5 Dec 2026): {v['long'].get('A1', 'not run')}", "",
+         "| level w | cap | corr target | q | corr achieved | c equal | SE | c unequal | SE | spec 1 / spec 2 | d | SE | A1 |",
+         "|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|---|"]
     f = lambda e, k: f"{100 * e[k]:+.2f}" if k in e else "–"
     g = lambda e, k: f"{100 * e[k]:.2f}" if k in e else "–"
-    for w, e in v["levels"].items():
+    rows = list(v["levels"].items()) + ([(f"{LONG_LEVEL:g}", v["long"])] if v["long"] else [])
+    for w, e in rows:
         sp = " / ".join(f"{100 * x:+.2f}" for x in e["c_unequal_spec"]) if "c_unequal_spec" in e else "–"
         q = f"{e['corr_target']:.4f} | {e['q']:.4f} | {e['corr_achieved']:.4f}" if "q" in e else "– | – | –"
-        L.append(f"| {w} | {q} | {f(e, 'c_equal')} | {g(e, 'c_equal_se')} | {f(e, 'c_unequal')} | "
+        L.append(f"| {w} | {e['cap']:.0e} | {q} | {f(e, 'c_equal')} | {g(e, 'c_equal_se')} | {f(e, 'c_unequal')} | "
                  f"{g(e, 'c_unequal_se')} | {sp} | {f(e, 'd')} | {g(e, 'd_se')} | {e.get('A1', '–')} |")
     return "\n".join(L) + "\n"
 
