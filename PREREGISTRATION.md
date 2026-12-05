@@ -797,6 +797,21 @@ wrong (the gate rose, not below 30 %); part 3 (ρ = 0.5 not in the middle, 35–
 ρ = 0.95 value) holds for exact information (102 %), w = 1 (86 %) and σᵤ = 100 (94 %),
 fails for w = 0 (60 %). Results in `reference_results/discount_test`.
 
+**5 December 2026 — my verdict.** My prediction was wrong in both main parts. With no
+weight on the future, coordination did not fall: it stayed the same with shared noise
+(9.72 %) and rose with exact information (14.33 %). I had reasoned from the prisoner's
+dilemma, where caring only about now means competing. Part 3 (ρ = 0.5 not in the middle)
+held except at w = 0.
+*My explanation:* when neither agent thinks about the future, neither thinks about what
+the other will do. Both chase the same goal in the current round, so they act alike.
+*Claude's explanation (hypothesis, unverified):* c measures holding back, not how alike the
+actions are. With exact information at ρ = 0 a lone learner trades exactly the competitive
+amount (restraint 1.000), while in the pair each trades about 14 % less (0.857). Neither
+can value the future, so this cannot be punishment. It must come from learning next to
+another learner: while the other is still experimenting, aggressive trades earn noisy and
+often poor payoffs, and the agent learns to avoid them (the learning bias in Dou,
+Goldstein & Ji).
+
 ---
 
 # Pre-registration 12: correlation is not enough (matched experiment)
