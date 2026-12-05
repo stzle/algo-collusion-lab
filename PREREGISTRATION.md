@@ -685,6 +685,15 @@ converged pairs 0 % → 100 %, lone learners 0 % → 100 %). R3 (±20 %), read f
 misses its size claim at one point; part 2 is wrong by its own rule. The corrected SE is
 larger than the old ± at four of five w (e.g. 0.31 against 0.25 at w = 0).
 
+**5 December 2026, after the results — my clarification of the size claim.** The ±20 % in
+part 1 was a placeholder; I had misunderstood what the size claim was for. What I meant: c
+on seeds 21–40 is at most 8 % (relative) below its seeds 1–20 value at every w; anything
+above counts as consistent, because a drop of a few percent can be noise. This was written
+after the results were known, so R3 and its verdict above stay as pre-registered. Read
+from the same table, the clarified claim **fails at w = 0** (3.02 % against a floor of
+3.05 %, i.e. −9.0 %); the other four lie at or above their floors (4.03 ≥ 3.34, 5.40 ≥
+4.08, 5.91 ≥ 5.79, 9.80 ≥ 8.91 %).
+
 ---
 
 # Pre-registration 11: which channel is it? (discount factor)
