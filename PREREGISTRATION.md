@@ -783,6 +783,20 @@ converged shares and learning length per point.
 
 ## Amendments
 
+**5 December 2026, after the run** (24 points, seeds 1–20, 12:25–13:05 CET). The eight
+ρ = 0.95 reruns reproduce the saved means exactly (max |diff| 0). Verdicts as computed by
+the script: **gate not passed** — exact information at σᵤ = 0.1 *rises* at ρ = 0 (c 12.39 →
+14.33 %, Δc +1.94, SE 0.34) instead of falling; so **J1: test not informative** (and the
+same at ρ = 0.5, where it is *unchanged*, 12.65 %). Descriptive, by label: shared noise
+w = 1 *unchanged* at ρ = 0 (9.69 → 9.72 %, Δc +0.03, SE 0.25) and *in between* at 0.5
+(8.35 %); w = 0 *unchanged* at 0 (3.07 %), *in between* at 0.5 (2.00 %); exact information
+at σᵤ = 100 *rises* at 0 (11.14 → 12.79 %), *unchanged* at 0.5 (10.45 %). No profile falls
+at either discount. Δ of the pair at σᵤ = 0.1, exact information: 0.64 (ρ = 0.95), 0.60
+(ρ = 0). My prediction, read from the table: part 1 wrong (9.72 %, not below 2 %); part 2
+wrong (the gate rose, not below 30 %); part 3 (ρ = 0.5 not in the middle, 35–65 % of the
+ρ = 0.95 value) holds for exact information (102 %), w = 1 (86 %) and σᵤ = 100 (94 %),
+fails for w = 0 (60 %). Results in `reference_results/discount_test`.
+
 ---
 
 # Pre-registration 12: correlation is not enough (matched experiment)
