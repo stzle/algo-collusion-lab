@@ -877,6 +877,17 @@ unequal arm (pair and both lone learners, seeds 21–40, 3 points), since the eq
 8 × 10⁸ exists from the cap test of pre-registration 10 (same seeds). Rule A1 is applied to
 it and reported next to the main result.
 
+**5 December 2026, after the run** (9 points, seeds 21–40, 13:18–13:29 CET). Verdicts as
+computed by the script: **A1: correlation is not enough** — *lower* at both levels. Level
+w = 0.5 (correlation 0.8585, q = 0.519): c equal 5.40 %, unequal 2.13 %, d = +3.27 (SE
+0.38). Level w = 0.75 (0.9146, q = 0.378): 5.91 % against 2.62 %, d = +3.30 (SE 0.53). At
+cap 8 × 10⁸ (amendment above): 4.88 % against 2.54 %, d = +2.34 (SE 0.51), also *lower*;
+all three unequal points converged at that cap (pair 80 % at 2 × 10⁸). Descriptive: in the
+unequal arm the precise speculator holds back more than the noisy one (3.73 / 0.53,
+3.47 / 1.76, 3.58 / 1.51 %); the unequal arm barely moves with the cap (2.62 → 2.54 %).
+My prediction (lower at both levels) is confirmed. Results in
+`reference_results/matched_correlation`.
+
 ---
 
 # Pre-registration 13: could a rational deviator gain? (Q-loss)
